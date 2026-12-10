@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "model": "muse-glimmer-open",
+  "status": "planned",
+  "roadmap": "docs/agent-toolbox-roadmap.md",
+  "rules": {
+    "no_live_calls_in_check": true,
+    "fixtures_before_real_tasks": true,
+    "experiment_budget_usd": 100,
+    "task_qualification": "base-fail-reference-pass"
+  },
+  "tracks": [
+    {
+      "id": "glimmer-fixture-hello-world",
+      "model": "muse-glimmer-30b",
+      "repository": "BryanChasko/muse-glimmer-open",
+      "tasks": ["fixture/hello-world"],
+      "acceptance": "the local glimmer endpoint completes the fixture pipeline with matching context hashes and no protected file changes",
+      "metrics": [
+        "passed",
+        "wall_s",
+        "input_tokens",
+        "output_tokens",
+        "cost_usd",
+        "context_sha256"
+      ]
+    }
+  ]
+}
