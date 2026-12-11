@@ -67,6 +67,17 @@ def test_cost_usd_unknown_tokens_stay_none():
     assert got is None
 
 
+def test_null_usage_and_message_objects_stay_null():
+    reply = serving.parse_chat_reply({"choices": [{"message": None}], "usage": None})
+    assert reply.usage == {}
+    assert reply.text == ""
+    untimed = serving.Reply(text="x", usage=None, model="m", seconds=0.0)
+    row = serving.metered_row(untimed)
+    assert row["wall_s"] is None
+    assert row["startup_s"] is None
+    assert serving.cost_usd(None, input_rate_per_million=1.0, output_rate_per_million=1.0) is None
+
+
 def test_local_cost_usd_from_wall_time():
     assert serving.local_cost_usd(360.0, gpu_hourly_usd=1.0) == pytest.approx(0.1)
 

@@ -51,12 +51,12 @@ class Reply:
 
     @property
     def prompt_tokens(self) -> int | None:
-        value = self.usage.get("prompt_tokens")
+        value = (self.usage or {}).get("prompt_tokens")
         return int(value) if value is not None else None
 
     @property
     def completion_tokens(self) -> int | None:
-        value = self.usage.get("completion_tokens")
+        value = (self.usage or {}).get("completion_tokens")
         return int(value) if value is not None else None
 
 
@@ -91,15 +91,20 @@ def parse_chat_reply(
     payload: dict[str, Any], seconds: float = 0.0, startup_s: float = 0.0
 ) -> Reply:
     """Parse an OpenAI chat-completions body into a Reply."""
-    choices = payload.get("choices", [])
+    choices = payload.get("choices") or []
     text = ""
     stop_reason = ""
     if choices:
-        text = (choices[0].get("message", {}).get("content", "") or "").strip()
-        stop_reason = str(choices[0].get("finish_reason") or "")
+        first = choices[0] or {}
+        message = first.get("message") or {}
+        content = message.get("content") or ""
+        if isinstance(content, list):
+            content = "\n".join(part.get("text", "") for part in content if isinstance(part, dict))
+        text = str(content).strip()
+        stop_reason = str(first.get("finish_reason") or "")
     return Reply(
         text=text,
-        usage=dict(payload.get("usage", {})),
+        usage=dict(payload.get("usage") or {}),
         model=str(payload.get("model", "")),
         seconds=seconds,
         startup_s=startup_s,
@@ -140,6 +145,7 @@ def cost_usd(
 
     unknown token counts price as None, never a measured-looking zero.
     """
+    usage = usage or {}
     prompt = usage.get("prompt_tokens")
     completion = usage.get("completion_tokens")
     if prompt is None or completion is None:
@@ -164,13 +170,14 @@ def metered_row(
     passed: bool | None = None,
 ) -> dict[str, Any]:
     """Build one ledger-grade row. Unknown stays None, never zero."""
-    raw_prompt = reply.usage.get("prompt_tokens")
-    raw_completion = reply.usage.get("completion_tokens")
+    reply_usage = reply.usage or {}
+    raw_prompt = reply_usage.get("prompt_tokens")
+    raw_completion = reply_usage.get("completion_tokens")
     return {
         "model": reply.model or None,
         "passed": passed,
-        "wall_s": round(reply.seconds, 3),
-        "startup_s": round(reply.startup_s, 3),
+        "wall_s": round(reply.seconds, 3) if reply.seconds > 0 else None,
+        "startup_s": round(reply.startup_s, 3) if reply.startup_s > 0 else None,
         "input_tokens": int(raw_prompt) if raw_prompt is not None else None,
         "output_tokens": int(raw_completion) if raw_completion is not None else None,
         "tokens_per_second": tokens_per_second(reply),
