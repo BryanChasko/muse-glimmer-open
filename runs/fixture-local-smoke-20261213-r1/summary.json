@@ -1,0 +1,42 @@
+{
+  "attempts_logged": 6,
+  "backend": "llama-server on supervisor 8181, cpu-only -ngl 0",
+  "cost_usd": null,
+  "date": "2026-12-13",
+  "endpoint": "http://127.0.0.1:8181/v1",
+  "gpu_memory_gb": null,
+  "history": "first invocation at max_tokens 64: smoke-1 hit two 503s during backend start then length; smoke-2 hit length. rerun at max_tokens 256 passed both tasks.",
+  "model": "muse-glimmer-30b",
+  "notes": "startup seconds and resident memory not sampled this run; cost stays null (no rate recorded). decode pace from backend log: 0.31 and 0.36 tok/s on the successful legs, prompt mostly cached (5 new tokens of 33).",
+  "passed": true,
+  "resident_memory_gb": null,
+  "startup_s": null,
+  "tasks": [
+    {
+      "attempts": 4,
+      "decode_tokens_per_second": 0.31,
+      "id": "smoke-1",
+      "input_tokens": 33,
+      "output_tokens": 89,
+      "passed": true,
+      "stop_reason": "stop",
+      "text": "fixture-ok",
+      "wall_s": 288.048
+    },
+    {
+      "attempts": 2,
+      "decode_tokens_per_second": 0.36,
+      "id": "smoke-2",
+      "input_tokens": 33,
+      "output_tokens": 93,
+      "passed": true,
+      "stop_reason": "stop",
+      "text": "fixture-ok",
+      "wall_s": 259.372
+    }
+  ],
+  "tokens_successful": 248,
+  "track": "glimmer-local-smoke",
+  "wall_all_attempts_s": 1032.865,
+  "wall_successful_s": 547.42
+}

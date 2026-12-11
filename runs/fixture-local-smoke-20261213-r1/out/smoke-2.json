@@ -1,0 +1,11 @@
+{
+  "estimated_cost_usd": null,
+  "id": "smoke-2",
+  "model": "muse-glimmer-30b",
+  "stop_reason": "stop",
+  "text": "fixture-ok",
+  "usage": {
+    "inputTokens": 33,
+    "outputTokens": 93
+  }
+}

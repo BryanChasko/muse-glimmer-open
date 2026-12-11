@@ -1,0 +1,15 @@
+{
+  "max_tokens": 256,
+  "max_total_tokens": 100000,
+  "model": "muse-glimmer-30b",
+  "tasks": [
+    {
+      "id": "smoke-1",
+      "prompt": "Reply with exactly: fixture-ok"
+    },
+    {
+      "id": "smoke-2",
+      "prompt": "Reply with exactly: fixture-ok"
+    }
+  ]
+}
