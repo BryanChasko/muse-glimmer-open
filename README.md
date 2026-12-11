@@ -2,7 +2,7 @@
 
 a place to learn the meta muse glimmer 30b open weights the same way [ergo](https://github.com/BryanChasko/ergo) learns amazon ergo: small tasks, measured cost, committed run logs.
 
-status: scaffold. no measured runs yet. every number below is an estimate until a run in [runs/](runs/README.md) says otherwise.
+status: first measured runs landed 2026-12-13 in [runs/](runs/README.md) (fixture pass plus paired base-fail qualification). bulk use is still unproven; cost and gpu memory stay null until a run records them.
 
 ## start with the hosting bill, then the agent loop
 

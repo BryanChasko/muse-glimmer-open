@@ -12,7 +12,9 @@ to add a source: append an entry in the same format, then update the findings be
 ## findings across sources
 
 read 2026-12-11 and 2026-12-12, from [official sources](official.md) and
-[community writing](builder-center-1.md). no runs yet, so no measured rows.
+[community writing](builder-center-1.md). two measured fixture runs landed
+2026-12-13; their rows live in `docs/fleet-field-notes.md`, not here. press
+scores below stay quoted as published until this lab measures them.
 
 - glimmer 30b is dense (about 29.6b) plus a 1.8b perception encoder,
   apache 2.0, text plus image in, text out, 131072-token context.

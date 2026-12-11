@@ -17,8 +17,9 @@ token where offered; no hosted rate is recorded here yet.
   future vision arm (readme, official.md).
 - shape: on-demand llama.cpp behind the supervisor at 127.0.0.1:8181,
   context 4096, gpu lock with idle teardown.
-- unknown: startup seconds, resident memory, tokens per second on this
-  card, and therefore cost per done task. all null until measured.
+- measured 2026-12-13 (cpu-only): wall 265.0s for 64 completion tokens
+  (0.24 tok/s over wall, 0.28 decode), resident 16.2 gib. still null:
+  startup seconds, gpu memory, and therefore cost per done task.
 - reference point, not a lab row: press-measured dflash about 90 tok/s
   on unknown hardware (builder-center-1.md). do not quote it as ours.
 
