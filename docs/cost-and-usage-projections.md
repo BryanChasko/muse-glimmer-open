@@ -14,7 +14,7 @@ where offered; no hosted rate is recorded here yet.
 ## ec2 spec: preferred test host from 2026-12-13
 
 rocm-aibox is in use by other workloads. do not run glimmer tests there
-from 2026-12-13 on; the rows above were measured there before this rule.
+from 2026-12-13 on; the measured rows in this file predate this rule.
 spec only here — no instance is launched by this change.
 
 - candidate: `g6.2xlarge` in us-west-2, on-demand usd 0.9776 per hour
