@@ -1,0 +1,2 @@
+{"attempt": 1, "estimated_cost_usd": null, "id": "smoke-2", "reply_ok": false, "seconds": 203.527, "status": 200, "stop_reason": "length", "usage": {"inputTokens": 33, "outputTokens": 64}}
+{"attempt": 1, "estimated_cost_usd": null, "id": "smoke-2", "reply_ok": true, "seconds": 259.372, "status": 200, "stop_reason": "stop", "usage": {"inputTokens": 33, "outputTokens": 93}}

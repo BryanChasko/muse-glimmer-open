@@ -36,6 +36,9 @@ weight restore 2026-12-13: fetched the k-quant file byte-exact (16,756,683,904 b
 | ------------------------------- | -----: | --------: | --: | --: | ----: | -----------: | -------: | ---------------------------------------------------------------- |
 | fixture hello-world 20261213-r1 |  265.0 |      null |  62 |  64 |  0.24 |         null |     null | 7c0ceb4ef2b4ee8fb302468848e8ee482ba576a5fd1e16ebbd4c997b06ce249c |
 | fixture-paired base 20261213-r1 |    8.6 |      null |  62 |   1 |  0.12 |         16.2 |     null | -                                                                |
+| fixture-local-smoke 20261213-r1 |  547.4 |      null |  66 | 182 |  0.33 |         null |     null | -                                                                |
+
+the smoke row aggregates the two successful legs only (547.4s wall, 182 completion tokens); all 6 attempts including two 503s and two length stops at max_tokens 64 are in the ledger, 1032.9s total wall.
 
 tok/s is completion tokens over wall. the backend log splits it further on the reference leg: prompt 34.0s at 1.83 tok/s, decode 231.0s at 0.28 tok/s. the base leg reused 57 cached prompt tokens. resident_gib is peak backend VmRSS sampled during the base leg; gpu memory stays null because the run is cpu-only, and cost stays null because no rate is recorded.
 
