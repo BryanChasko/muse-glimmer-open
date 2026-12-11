@@ -1,0 +1,1 @@
+{"blocked_reason": null, "checks_ok": null, "estimated_cost_usd": null, "finished": true, "gate_ok": null, "gen_ai.usage.input_tokens": 62, "gen_ai.usage.output_tokens": 64, "run": "fixture-hello-world-20261213-r1", "source": "fixture-hello-world-20261213-r1/fixture/report.json", "status": "done", "task": "fixture", "tests_ok": null, "tool_calls": 0, "turns": 1}

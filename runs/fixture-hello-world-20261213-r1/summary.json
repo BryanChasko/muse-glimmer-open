@@ -1,0 +1,18 @@
+{
+  "backend": "llama-server on supervisor 8181, cpu-only -ngl 0",
+  "context_sha256": "7c0ceb4ef2b4ee8fb302468848e8ee482ba576a5fd1e16ebbd4c997b06ce249c",
+  "cost_usd": null,
+  "decode_ms": 231007.08,
+  "decode_tokens_per_second": 0.277,
+  "gpu_memory_gb": null,
+  "input_tokens": 62,
+  "model": "muse-glimmer-30b",
+  "output_tokens": 64,
+  "passed": true,
+  "prompt_ms": 33965.36,
+  "prompt_tokens_per_second": 1.825,
+  "reference_match": true,
+  "startup_s": null,
+  "stop_reason": "stop",
+  "wall_s": 265.0
+}
