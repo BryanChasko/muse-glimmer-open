@@ -32,6 +32,7 @@ def test_parse_chat_reply_fixture():
     }
     reply = serving.parse_chat_reply(payload, seconds=20.0, startup_s=8.0)
     assert reply.text == "hi"
+    assert reply.stop_reason == "stop"
     assert reply.prompt_tokens == 24
     assert reply.completion_tokens == 8
     assert serving.tokens_per_second(reply) == pytest.approx(8 / 12.0)
