@@ -6,3 +6,11 @@
 - local serving stays in heraldstack-firecracker `muse-code/glimmer/` (supervisor, env, health checks). this repo measures against it, not instead of it.
 - owed: first fixture run, first local tokens-per-second and memory row, references filled from the meta open-weight-models page and the glimmer model card.
 - live: none. no runs yet, no costs published.
+
+## 2026-12-11 populate
+
+- read the real sources into `docs/references/official.md`: the hugging face model card and the meta developer portal page. license corrected to apache 2.0, multimodal input noted against the local text-only deployment.
+- new `glimmer_lab/serving.py`: openai-compat chat client for 127.0.0.1:8181 with card sampling defaults, retryable 503 gpu-lock handling, and metered-row math. offline tests in `tests/test_serving.py`, no live calls in check.
+- evals fixture track carries seed 20261211, the local endpoint, and local-metered metrics; second planned local-smoke track added.
+- new `docs/fleet-field-notes.md`, status planned, null-until-measured tables.
+- supervisor probe: `GET /healthz` 200, backend idle (on-demand). fixture live run attempted and blocked: `POST /v1/chat/completions` returns 503, backend log shows the `Q4_K_M` gguf missing on the host (only mmproj plus cache metadata remain). re-fetching weights is supervisor-owner work in heraldstack-firecracker; this repo stays planned with nulls until serving is restored.

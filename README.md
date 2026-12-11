@@ -14,13 +14,13 @@ the files in [runs/](runs/README.md) are evidence for measured figures, not the 
 
 ## the model: glimmer 30b open weights
 
-| fact        | value                                                                                          |
-| ----------- | ---------------------------------------------------------------------------------------------- |
-| weights     | muse glimmer 30b, listed on the meta open-weight-models page                                   |
-| local shape | 17.3 gb q4_k_m plus mmproj, served locally over 127.0.0.1:8181 in the heraldstack stack        |
-| serving     | on-demand llama.cpp with hipblas, context 4096 in the current supervisor; hosted where offered |
-| input       | text in, text out for this lab; vision behavior is documented with measured composites         |
-| license     | meta open-weights license; read the model card before commercial use                           |
+| fact        | value                                                                                                                                     |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| weights     | muse glimmer 30b, [model card](https://huggingface.co/meta-models/Muse-Glimmer-30B), [meta page](https://dev.meta.ai/models/muse-glimmer) |
+| local shape | 17.3 gb q4_k_m text gguf, served locally over 127.0.0.1:8181 in the heraldstack stack                                                     |
+| serving     | on-demand llama.cpp with hipblas, context 4096 in the current supervisor; hosted where offered                                            |
+| input       | text in, text out for this lab; the model reads images but no mmproj is deployed here                                                     |
+| license     | apache 2.0 for all artifacts, including commercial use                                                                                    |
 
 open questions this repo will close with runs: throughput on one rocm node, context that survives a long agent loop, and cost per finished task vs hosted spark and bedrock nova.
 
