@@ -4,6 +4,7 @@ an archive of published sources on meta muse glimmer open, read before each run.
 
 - [official sources](official.md): meta model cards, dev portal page, api docs.
 - [community writing, part 1](builder-center-1.md): 4 community reviews and roundups.
+- [community writing, part 2](builder-center-2.md): 3 community briefs and notes.
 - builder center posts: community writing, not meta documentation. when a post and a meta page disagree, the meta page wins.
 
 to add a source: append an entry in the same format, then update the findings below if it changes one.
@@ -21,3 +22,6 @@ read 2026-12-11 and 2026-12-12, from [official sources](official.md) and
   swe-bench pro 51.2. quoted as published until runs/ measures otherwise.
 - press throughput figures (up to about 90 tok/s with dflash on unknown
   hardware) are not lab rows; only rocm-aibox rows count here.
+- artifact list confirmed twice: bf16, two 4-bit variants, dflash head,
+  frozen encoder, separate gguf repo. the 24gb envelope claim is vendor
+  word, not a measurement. release was august 10, 2026, apache 2.0.

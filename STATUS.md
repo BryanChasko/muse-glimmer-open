@@ -20,4 +20,5 @@
 - 2026-12-11 agent loop WI-3: same turn loop as spark, capped at 4096 to match the supervised context; bin/check green, 34 tests pass.
 - 2026-12-11 evals WI-9: three tracks (fixture, local smoke, paired reference) plus run-once and execute-gated rules; schema test guards version, rules, and per-track acceptance and metrics; bin/check green, 35 tests pass.
 - 2026-12-12 docs WI-10/WI-11/WI-14: builder-center-1 with 4 community sources, findings reconciled (press throughput not quoted as lab rows), projections scenario-only with nulls, readme gained a supervisor boundary section; bin/check green.
+- 2026-12-13 docs WI-10: builder-center-2 with 3 more community sources (artifact list, 24gb claim kept labeled, release facts); evals fixture hello-world scaffolded with a resolve-to-files test; first run still blocked (supervisor 503, text gguf absent); bin/check green, 36 tests pass.
 - 2026-12-13 parity WI-13: spark ported stop_reason assertion plus local cost helpers to match; only intentional diffs remain (endpoint shape, 4096 cap, supervisor notes); bin/check green, 35 tests pass.
