@@ -17,3 +17,4 @@
 - pr open 2026-12-11 as #1.
 - 2026-12-11 harness increment WI-6/WI-7: runlog upgraded to redact, secrets, profanity, ledger, summary, and scrub; cli gained offline config, ledger, summary, and check; run ledger built at zero rows; bin/check runs the runlog gate; 21 tests pass.
 - 2026-12-11 fleet and context WI-4/WI-5: fleet runner with budget, resume, truncation gate, audit, and parallel sweep against the supervised endpoint; serving Reply gained stop_reason parsed from finish_reason; context staging with excerpt hashes and guards; bin/check green, 29 tests pass.
+- 2026-12-11 agent loop WI-3: same turn loop as spark, capped at 4096 to match the supervised context; bin/check green, 34 tests pass.
