@@ -15,3 +15,4 @@
 - new `docs/fleet-field-notes.md`, status planned, null-until-measured tables.
 - supervisor probe: `GET /healthz` 200, backend idle (on-demand). fixture live run attempted and blocked: `POST /v1/chat/completions` returns 503, backend log shows the `Q4_K_M` gguf missing on the host (only mmproj plus cache metadata remain). re-fetching weights is supervisor-owner work in heraldstack-firecracker; this repo stays planned with nulls until serving is restored.
 - pr open 2026-12-11 as #1.
+- 2026-12-11 harness increment WI-6/WI-7: runlog upgraded to redact, secrets, profanity, ledger, summary, and scrub; cli gained offline config, ledger, summary, and check; run ledger built at zero rows; bin/check runs the runlog gate; 21 tests pass.
