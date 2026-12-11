@@ -47,6 +47,7 @@ class Reply:
     model: str
     seconds: float
     startup_s: float = 0.0
+    stop_reason: str = ""
 
     @property
     def prompt_tokens(self) -> int:
@@ -90,14 +91,17 @@ def parse_chat_reply(
     """Parse an OpenAI chat-completions body into a Reply."""
     choices = payload.get("choices", [])
     text = ""
+    stop_reason = ""
     if choices:
         text = (choices[0].get("message", {}).get("content", "") or "").strip()
+        stop_reason = str(choices[0].get("finish_reason") or "")
     return Reply(
         text=text,
         usage=dict(payload.get("usage", {})),
         model=str(payload.get("model", "")),
         seconds=seconds,
         startup_s=startup_s,
+        stop_reason=stop_reason,
     )
 
 
