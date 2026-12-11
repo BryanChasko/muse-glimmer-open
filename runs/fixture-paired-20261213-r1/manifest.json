@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-13",
+  "endpoint": "http://127.0.0.1:8181/v1",
+  "fixture": "fixture/hello-world",
+  "leg": "base-fail",
+  "max_tokens": 1,
+  "model": "muse-glimmer-30b",
+  "notes": "base leg of the paired-reference qualification: one token cannot emit fixture-ok. backend cpu-only.",
+  "seed": 20261211
+}
