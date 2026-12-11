@@ -50,12 +50,14 @@ class Reply:
     stop_reason: str = ""
 
     @property
-    def prompt_tokens(self) -> int:
-        return int(self.usage.get("prompt_tokens", 0))
+    def prompt_tokens(self) -> int | None:
+        value = self.usage.get("prompt_tokens")
+        return int(value) if value is not None else None
 
     @property
-    def completion_tokens(self) -> int:
-        return int(self.usage.get("completion_tokens", 0))
+    def completion_tokens(self) -> int | None:
+        value = self.usage.get("completion_tokens")
+        return int(value) if value is not None else None
 
 
 def build_chat_request(
@@ -108,9 +110,10 @@ def parse_chat_reply(
 def tokens_per_second(reply: Reply) -> float | None:
     """Generation throughput, or None when the attempt timed nothing."""
     gen_s = reply.seconds - reply.startup_s
-    if gen_s <= 0 or reply.completion_tokens <= 0:
+    completion = reply.completion_tokens
+    if gen_s <= 0 or not completion:
         return None
-    return reply.completion_tokens / gen_s
+    return completion / gen_s
 
 
 def retryable_status(status: int | None) -> bool:
@@ -132,11 +135,18 @@ def cost_usd(
     *,
     input_rate_per_million: float,
     output_rate_per_million: float,
-) -> float:
-    """Token cost with caller-supplied rates. No default: local has no price."""
+) -> float | None:
+    """Token cost with caller-supplied rates. No default: local has no price.
+
+    unknown token counts price as None, never a measured-looking zero.
+    """
+    prompt = usage.get("prompt_tokens")
+    completion = usage.get("completion_tokens")
+    if prompt is None or completion is None:
+        return None
     return (
-        usage.get("prompt_tokens", 0) / 1_000_000 * input_rate_per_million
-        + usage.get("completion_tokens", 0) / 1_000_000 * output_rate_per_million
+        prompt / 1_000_000 * input_rate_per_million
+        + completion / 1_000_000 * output_rate_per_million
     )
 
 

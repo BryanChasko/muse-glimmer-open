@@ -62,6 +62,11 @@ def test_cost_usd_uses_caller_rates():
     assert got == pytest.approx(0.0025)
 
 
+def test_cost_usd_unknown_tokens_stay_none():
+    got = serving.cost_usd({}, input_rate_per_million=1.0, output_rate_per_million=3.0)
+    assert got is None
+
+
 def test_local_cost_usd_from_wall_time():
     assert serving.local_cost_usd(360.0, gpu_hourly_usd=1.0) == pytest.approx(0.1)
 
