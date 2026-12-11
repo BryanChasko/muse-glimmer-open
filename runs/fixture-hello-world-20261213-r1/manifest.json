@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-13",
+  "endpoint": "http://127.0.0.1:8181/v1",
+  "fixture": "fixture/hello-world",
+  "max_tokens": 64,
+  "model": "muse-glimmer-30b",
+  "notes": "first measured run. backend cpu-only (-ngl 0 per supervisor env, rocm hang unresolved).",
+  "seed": 20261211
+}

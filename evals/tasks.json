@@ -6,6 +6,8 @@
   "rules": {
     "no_live_calls_in_check": true,
     "fixtures_before_real_tasks": true,
+    "live_calls_require_execute": true,
+    "run_once": true,
     "experiment_budget_usd": 100,
     "task_qualification": "base-fail-reference-pass"
   },
@@ -14,15 +16,62 @@
       "id": "glimmer-fixture-hello-world",
       "model": "muse-glimmer-30b",
       "repository": "BryanChasko/muse-glimmer-open",
+      "seed": 20261211,
+      "endpoint": "http://127.0.0.1:8181/v1",
       "tasks": ["fixture/hello-world"],
       "acceptance": "the local glimmer endpoint completes the fixture pipeline with matching context hashes and no protected file changes",
       "metrics": [
         "passed",
         "wall_s",
+        "startup_s",
         "input_tokens",
         "output_tokens",
+        "tokens_per_second",
+        "gpu_memory_gb",
         "cost_usd",
         "context_sha256"
+      ]
+    },
+    {
+      "id": "glimmer-local-smoke",
+      "model": "muse-glimmer-30b",
+      "repository": "BryanChasko/muse-glimmer-open",
+      "seed": 20261211,
+      "endpoint": "http://127.0.0.1:8181/v1",
+      "status": "planned",
+      "tasks": ["fixture/hello-world"],
+      "acceptance": "one fixture run records startup seconds, memory, tokens per second, and cost, then the supervisor tears the backend down in the same run",
+      "metrics": [
+        "passed",
+        "wall_s",
+        "startup_s",
+        "input_tokens",
+        "output_tokens",
+        "tokens_per_second",
+        "gpu_memory_gb",
+        "cost_usd",
+        "context_sha256"
+      ]
+    },
+    {
+      "id": "glimmer-paired-reference",
+      "model": "muse-glimmer-30b",
+      "repository": "BryanChasko/muse-glimmer-open",
+      "seed": 20261211,
+      "endpoint": "http://127.0.0.1:8181/v1",
+      "tasks": ["fixture/hello-world"],
+      "acceptance": "a base attempt fails the fixture gate while the committed reference passes it, proving the fixture discriminates before any real task runs",
+      "metrics": [
+        "passed",
+        "wall_s",
+        "startup_s",
+        "input_tokens",
+        "output_tokens",
+        "tokens_per_second",
+        "gpu_memory_gb",
+        "cost_usd",
+        "context_sha256",
+        "reference_match"
       ]
     }
   ]

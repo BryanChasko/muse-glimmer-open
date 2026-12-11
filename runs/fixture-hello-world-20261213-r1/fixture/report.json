@@ -1,0 +1,11 @@
+{
+  "context_sha256": "7c0ceb4ef2b4ee8fb302468848e8ee482ba576a5fd1e16ebbd4c997b06ce249c",
+  "estimated_cost_usd": null,
+  "id": "fixture",
+  "reference_match": true,
+  "state": { "finished": true },
+  "status": "done",
+  "tool_calls": 0,
+  "turns": 1,
+  "usage": { "inputTokens": 62, "outputTokens": 64 }
+}

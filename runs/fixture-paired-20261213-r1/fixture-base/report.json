@@ -1,0 +1,11 @@
+{
+  "estimated_cost_usd": null,
+  "id": "fixture-base",
+  "reference_match": false,
+  "state": { "finished": true },
+  "status": "done",
+  "tool_calls": 0,
+  "turns": 1,
+  "usage": { "inputTokens": 62, "outputTokens": 1 },
+  "verdict": "fail"
+}

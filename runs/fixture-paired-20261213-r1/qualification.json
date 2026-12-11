@@ -1,0 +1,10 @@
+{
+  "base_run": "fixture-paired-20261213-r1",
+  "base_verdict": "fail",
+  "method": "same prompt, max_tokens 1; reply ' to' cannot match",
+  "qualified": true,
+  "reference_run": "fixture-hello-world-20261213-r1",
+  "reference_verdict": "pass",
+  "resident_memory_gb": 16.2,
+  "resident_memory_method": "peak VmRSS of the backend process sampled during the base leg"
+}
