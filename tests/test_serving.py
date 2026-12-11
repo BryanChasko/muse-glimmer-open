@@ -69,6 +69,8 @@ def test_local_cost_usd_from_wall_time():
 def test_metered_row_nulls_not_zeros():
     reply = serving.parse_chat_reply({"model": "m", "usage": {}}, seconds=1.0)
     row = serving.metered_row(reply)
+    assert row["input_tokens"] is None
+    assert row["output_tokens"] is None
     assert row["tokens_per_second"] is None
     assert row["gpu_memory_gb"] is None
     assert row["cost_usd"] is None

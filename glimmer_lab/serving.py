@@ -154,13 +154,15 @@ def metered_row(
     passed: bool | None = None,
 ) -> dict[str, Any]:
     """Build one ledger-grade row. Unknown stays None, never zero."""
+    raw_prompt = reply.usage.get("prompt_tokens")
+    raw_completion = reply.usage.get("completion_tokens")
     return {
-        "model": reply.model,
+        "model": reply.model or None,
         "passed": passed,
         "wall_s": round(reply.seconds, 3),
         "startup_s": round(reply.startup_s, 3),
-        "input_tokens": reply.prompt_tokens,
-        "output_tokens": reply.completion_tokens,
+        "input_tokens": int(raw_prompt) if raw_prompt is not None else None,
+        "output_tokens": int(raw_completion) if raw_completion is not None else None,
         "tokens_per_second": tokens_per_second(reply),
         "gpu_memory_gb": gpu_memory_gb,
         "cost_usd": cost_usd_value,

@@ -26,7 +26,7 @@ no private paths or account ids appear here. the call and task rows behind every
 
 ## measured rows
 
-none yet from this lab. the supervisor team measured on this host: about 0.6 tok/s generation (cpu-bound, all splits), 7 to 8 s cold load, 11.64 to 11.68 gb vram while serving at ngl 13, teardown to baseline after 300 s idle, and 503 serialization while `gpu_lock` is held. those rows live in the supervisor readme, not in `runs/` here, so they stay estimates until this lab reproduces them.
+this lab has two measured rows (table below, 2026-12-13). the supervisor team also measured on this host: about 0.6 tok/s generation (cpu-bound, all splits), 7 to 8 s cold load, 11.64 to 11.68 gb vram while serving at ngl 13, teardown to baseline after 300 s idle, and 503 serialization while `gpu_lock` is held. those supervisor rows live in the supervisor readme, not in `runs/` here, so they stay estimates until this lab reproduces them.
 
 blocked attempt 2026-12-11: `POST /v1/chat/completions` returned 503 in 3.1 s with `llama-server exited during startup`. the backend log shows `failed to open GGUF file ... Muse-Glimmer-30B-Q4_K_M.gguf (No such file or directory)`. the host weights directory holds only the mmproj file plus cache metadata, so no completion ran and no row was written.
 

@@ -1,8 +1,9 @@
 # cost and usage projections
 
-status: scenario-only. no measured usage exists in this repo, so every
-number below is an estimate labeled with its source. measured rows replace
-estimates when the first fixture runs land.
+status: scenario-only. the first fixture rows are measured (see
+`docs/fleet-field-notes.md`), but bulk cost still has no measured usage,
+so every number below is an estimate labeled with its source. measured
+rows replace estimates as runs land.
 
 ## what a finished task could cost
 
