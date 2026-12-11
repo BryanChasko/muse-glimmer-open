@@ -14,3 +14,4 @@
 - evals fixture track carries seed 20261211, the local endpoint, and local-metered metrics; second planned local-smoke track added.
 - new `docs/fleet-field-notes.md`, status planned, null-until-measured tables.
 - supervisor probe: `GET /healthz` 200, backend idle (on-demand). fixture live run attempted and blocked: `POST /v1/chat/completions` returns 503, backend log shows the `Q4_K_M` gguf missing on the host (only mmproj plus cache metadata remain). re-fetching weights is supervisor-owner work in heraldstack-firecracker; this repo stays planned with nulls until serving is restored.
+- pr open 2026-12-11 as #1.
