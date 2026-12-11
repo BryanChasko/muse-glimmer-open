@@ -1,0 +1,30 @@
+# cost and usage projections
+
+status: scenario-only. no measured usage exists in this repo, so every
+number below is an estimate labeled with its source. measured rows replace
+estimates when the first fixture runs land.
+
+## what a finished task could cost
+
+no per-token price applies to the local serve: the cost is gpu time on
+rocm-aibox, plus the one-time weight fetch. the hosted path bills per
+token where offered; no hosted rate is recorded here yet.
+
+## scenario: one fixture run through the supervisor
+
+- weights: q4_k_m text build about 17.3 gb on host, plus mmproj for the
+  future vision arm (readme, official.md).
+- shape: on-demand llama.cpp behind the supervisor at 127.0.0.1:8181,
+  context 4096, gpu lock with idle teardown.
+- unknown: startup seconds, resident memory, tokens per second on this
+  card, and therefore cost per done task. all null until measured.
+- reference point, not a lab row: press-measured dflash about 90 tok/s
+  on unknown hardware (builder-center-1.md). do not quote it as ours.
+
+## rules for replacing estimates
+
+- one change per run; the first fixture run fixes the seed and records
+  startup, memory, throughput, and cost.
+- unknown stays null. a projection is never quoted as a measurement.
+- the supervisor stays the serving layer; this repo measures against it
+  and never copies it (see the boundary section in the readme).

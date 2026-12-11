@@ -19,3 +19,4 @@
 - 2026-12-11 fleet and context WI-4/WI-5: fleet runner with budget, resume, truncation gate, audit, and parallel sweep against the supervised endpoint; serving Reply gained stop_reason parsed from finish_reason; context staging with excerpt hashes and guards; bin/check green, 29 tests pass.
 - 2026-12-11 agent loop WI-3: same turn loop as spark, capped at 4096 to match the supervised context; bin/check green, 34 tests pass.
 - 2026-12-11 evals WI-9: three tracks (fixture, local smoke, paired reference) plus run-once and execute-gated rules; schema test guards version, rules, and per-track acceptance and metrics; bin/check green, 35 tests pass.
+- 2026-12-12 docs WI-10/WI-11/WI-14: builder-center-1 with 4 community sources, findings reconciled (press throughput not quoted as lab rows), projections scenario-only with nulls, readme gained a supervisor boundary section; bin/check green.

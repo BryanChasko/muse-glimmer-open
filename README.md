@@ -36,19 +36,29 @@ one round is a turn. a job ends when the model calls `finish`, or blocks at its 
 
 ## what is here
 
-| path                        | what it is                                                                      |
-| --------------------------- | ------------------------------------------------------------------------------- |
-| `glimmer_lab/`              | python harness: fixed tool allowlist, worktree loop, verifier-gated finish      |
-| `evals/tasks.json`          | fixture tracks with base-fail and reference-pass qualification                  |
-| `tests/`                    | offline checks; no live model calls in `bin/check`                              |
-| `docs/references/`          | one file per source, with findings and conflicts                                |
-| `docs/fleet-field-notes.md` | metered rows from runs                                                          |
-| `runs/`                     | ledger `calls.jsonl` and `tasks.jsonl`, redact at write, null never zero        |
-| `bin/check`                 | ruff format check plus ruff check plus pytest plus runlog check plus shellcheck |
+| path                                 | what it is                                                                      |
+| ------------------------------------ | ------------------------------------------------------------------------------- |
+| `glimmer_lab/`                       | python harness: fixed tool allowlist, worktree loop, verifier-gated finish      |
+| `evals/tasks.json`                   | fixture tracks with base-fail and reference-pass qualification                  |
+| `tests/`                             | offline checks; no live model calls in `bin/check`                              |
+| `docs/references/`                   | one file per source, with findings and conflicts                                |
+| `docs/fleet-field-notes.md`          | metered rows from runs                                                          |
+| `docs/cost-and-usage-projections.md` | scenario-only costs until runs measure                                          |
+| `runs/`                              | ledger `calls.jsonl` and `tasks.jsonl`, redact at write, null never zero        |
+| `bin/check`                          | ruff format check plus ruff check plus pytest plus runlog check plus shellcheck |
 
 ## local serving notes
 
 the heraldstack stack runs glimmer on demand at 127.0.0.1:8181 behind a supervisor with gpu lock and idle teardown. this repo does not replace that layer. it measures against it: startup seconds, memory, tokens per second, and cost per done task.
+
+## supervisor boundary
+
+the supervisor, the gpu lock, the idle teardown, and the weight files
+live in heraldstack-firecracker `muse-code/glimmer/` and are owned there.
+this repo owns the lab side only: the harness, the evals, the references,
+and the ledger. do not copy supervisor code or weights into this repo;
+link to it and record its state (healthz, backend log line) in the run
+manifest instead.
 
 ## rules
 
